@@ -78,6 +78,14 @@ When you change `css/style.css` or anything in `js/`, raise the `?v=4` number in
 
 The `_v1/` backup and the `fonts/` folder are not uploaded (see `.gitignore`).
 
+### Sitemap, robots.txt and llms.txt
+
+- `sitemap.xml` lists every page, finished project and blog post for Google and Bing.
+- `robots.txt` lets all search engines and AI crawlers read the site and points them to the sitemap.
+- `llms.txt` is a plain-text summary of who you are, your services, contact details and pages, for AI assistants like ChatGPT and Claude.
+
+When you add a project or blog post, add its address to `sitemap.xml` and `llms.txt` too (or ask Claude to).
+
 ### Using your own domain later
 
 If you buy a domain such as designerasit.com, add it under the repository's Settings → Pages → Custom domain, and follow GitHub's DNS instructions.

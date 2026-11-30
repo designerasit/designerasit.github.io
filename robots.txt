@@ -1,0 +1,8 @@
+# robots.txt for designerasit.github.io
+# All search engines and AI crawlers may read the whole site.
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://designerasit.github.io/sitemap.xml

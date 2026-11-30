@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap for designerasit.github.io
+  When you add a page, a finished project or a blog post, add a <url> block here
+  and update <lastmod> (YYYY-MM-DD) on pages you change.
+  Placeholder projects (no image yet) are left out on purpose.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main pages -->
+  <url><loc>https://designerasit.github.io/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://designerasit.github.io/work.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://designerasit.github.io/services.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://designerasit.github.io/shop.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://designerasit.github.io/blog.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://designerasit.github.io/about.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://designerasit.github.io/contact.html</loc><lastmod>2026-11-30</lastmod></url>
+
+  <!-- Projects -->
+  <url><loc>https://designerasit.github.io/project.html?p=forex-renginys-palanga</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://designerasit.github.io/project.html?p=jak-zaczac</loc><lastmod>2026-11-30</lastmod></url>
+
+  <!-- Blog posts -->
+  <url><loc>https://designerasit.github.io/post.html?p=asits-motion-studio-coming-soon</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://designerasit.github.io/post.html?p=new-years-eve-flyer-ideas-2026</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://designerasit.github.io/post.html?p=flyer-mistakes-that-look-cheap</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://designerasit.github.io/post.html?p=static-to-motion-what-to-animate-first</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://designerasit.github.io/post.html?p=photoshop-features-i-use-on-every-flyer</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://designerasit.github.io/post.html?p=what-to-send-your-designer</loc><lastmod>2026-11-11</lastmod></url>
+  <url><loc>https://designerasit.github.io/post.html?p=new-website-is-live</loc><lastmod>2026-11-11</lastmod></url>
+</urlset>
