@@ -1,0 +1,83 @@
+# Designer Asit website
+
+## Pages
+
+| Page | File | What's on it |
+|---|---|---|
+| Home | `index.html` | Hero, 6 latest projects, services line-up, shop, free pack, Google rating, short about |
+| Work | `work.html` | Every project with filters |
+| Project | `project.html` | One page per project, made automatically from the `work` list (big image, details, next project) |
+| Services | `services.html` | All packages, booking steps ("set times"), questions and answers |
+| Shop | `shop.html` | Every product with format filters, how buying works, free pack signup |
+| Blog | `blog.html` | All posts with category filters; the newest post is shown big |
+| Blog post | `post.html` | One page per post, made automatically from `js/posts.js` |
+
+### Writing a blog post
+
+Open `js/posts.js`, copy one post (from `{` to `},`), paste it at the top of the list and change the text. The instructions at the top of that file show how to add headings, lists, tip boxes, quotes and images. Put blog images in `images/blog/`.
+| About | `about.html` | Your story, how you work, what you do, tools, Google rating |
+| Contact | `contact.html` | WhatsApp, call, Instagram, an enquiry form that opens WhatsApp, studio map |
+
+The menu and footer are shared: edit them once in `js/layout.js`.
+
+## Change text, prices and links
+
+Open `js/content.js`. Everything you need to edit is in that one file:
+
+| What | Where in content.js |
+|---|---|
+| Availability line at the top | `status:` — e.g. `"Booking open — 2 slots this week"` |
+| Clock time zone | `timezone:` and `timezoneLabel:` |
+| Big statement with green words | `statement:` — wrap a word in `*stars*` to highlight it |
+| Booking steps and times | `process:` — each step has a `time:` |
+| Questions on the Services page | `faq:` |
+| About page: greetings, tools, how you work | `greetings:`, `tools:`, `approach:` — change `tools` to the software you really use |
+| Project page text | `about:` on each work item, or the default text in `typeAbout:` |
+| WhatsApp number | `whatsapp:` — country code + number, digits only, e.g. `"919876543210"` |
+| Email | `email:` |
+| Prices | `price:` inside each item under `services:` — leave `""` to show "DM for price" |
+| Portfolio | `work:` list |
+| Shop products | `shop:` list — add your Gumroad / Etsy link in `link:` |
+| Reviews | `reviews:` list — replace with real client words |
+| About text and photo | `about:` and `photo:` |
+
+## Add your work
+
+1. Export each design as JPG (about 1200 × 1500 px, under 500 KB) or MP4 for motion (under 5 MB, no sound needed).
+2. Put the files in `images/work/`.
+3. In `content.js`, fill in the path, for example:
+
+```js
+{ title: "Saturday Night", client: "Club XYZ", type: "flyer", image: "images/work/saturday.jpg", video: "" },
+{ title: "NYE Motion",     client: "Club XYZ", type: "motion", image: "images/work/nye-cover.jpg", video: "images/work/nye.mp4" },
+```
+
+`type` must be `flyer`, `motion` or `logo` — that's what the filter buttons use.
+
+Put your photo in `images/` and set `photo: "images/asit.jpg"`.
+
+## Free pack signup
+
+Make a free account on an email tool (MailerLite, ConvertKit or Mailchimp), create a signup form, and paste its form link into `freePack.formAction`. Until then, the button opens WhatsApp with the visitor's email.
+
+## Put it online (free)
+
+Easiest: **Netlify Drop**
+
+1. Go to app.netlify.com/drop
+2. Drag the whole `website` folder onto the page.
+3. You get a live link. Later you can connect your own domain, e.g. designerasit.com.
+
+Other free options: Vercel, GitHub Pages, Cloudflare Pages.
+
+## Preview on your Mac
+
+Double-click `index.html` to open it in your browser.
+
+## Fonts
+
+DM Sans, loaded from Google Fonts (free, SIL Open Font License, fine for commercial use). The files in `fonts/` are no longer used and can be deleted before uploading.
+
+## Old version
+
+The first, simpler design is kept in `_v1/`. Delete that folder before uploading if you don't need it.

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Designer Asit</title>
+  <meta name="description" content="Design ideas, flyer tips and tricks, tools and plugins, and studio news from Designer Asit.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="apple-touch-icon" href="images/logo-mark-small.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body data-page="blog">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <p class="kicker">Blog <span>—</span> <span id="post-total">00</span> posts</p>
+      <h1 class="page-title">Notes from<br>the <em>studio.</em></h1>
+      <div class="page-hero-foot">
+        <p class="page-intro">Design ideas, flyer tips and tricks, tools and plugins I use, and studio news.</p>
+        <div class="filters" id="blog-filters" role="group" aria-label="Filter posts"></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div id="blog-featured"></div>
+      <div class="post-grid" id="blog-list"></div>
+      <p class="blog-empty" id="blog-empty" hidden>No posts in this category yet.</p>
+    </section>
+
+    <section class="section">
+      <div class="freepack">
+        <div class="freepack-copy">
+          <span class="sticker" aria-hidden="true">Free</span>
+          <h2 data-text="freePack.title"></h2>
+          <p data-text="freePack.text"></p>
+        </div>
+        <form class="freepack-form" id="freepack-form" method="post" target="_blank">
+          <label class="sr-only" for="fp-email">Email address</label>
+          <input id="fp-email" name="email" type="email" placeholder="you@email.com" required>
+          <button class="btn btn-dark" type="submit">Get it free</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="finale">
+      <p class="kicker">More tips every week</p>
+      <h2 class="finale-title">Follow along<br>on Instagram.</h2>
+      <div class="hero-actions">
+        <a class="btn js-ig" href="#">@designwithasit ↗</a>
+        <a class="btn btn-ghost" data-wa href="#">Book a design</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/content.js?v=4"></script>
+  <script src="js/posts.js?v=4"></script>
+  <script src="js/layout.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
+</body>
+</html>
