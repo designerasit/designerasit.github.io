@@ -60,15 +60,27 @@ Put your photo in `images/` and set `photo: "images/asit.jpg"`.
 
 Make a free account on an email tool (MailerLite, ConvertKit or Mailchimp), create a signup form, and paste its form link into `freePack.formAction`. Until then, the button opens WhatsApp with the visitor's email.
 
-## Put it online (free)
+## Live site
 
-Easiest: **Netlify Drop**
+The site is live at **https://designerasit.github.io**, hosted free on GitHub Pages from the repository `designerasit/designerasit.github.io`.
 
-1. Go to app.netlify.com/drop
-2. Drag the whole `website` folder onto the page.
-3. You get a live link. Later you can connect your own domain, e.g. designerasit.com.
+### Updating the live site
 
-Other free options: Vercel, GitHub Pages, Cloudflare Pages.
+After editing files in this folder, run these three commands in Terminal from the `website` folder. The live site updates about a minute later.
+
+```bash
+git add -A
+git commit -m "Describe what you changed"
+git push
+```
+
+When you change `css/style.css` or anything in `js/`, raise the `?v=4` number in all the HTML files (to `?v=5`, and so on) so visitors' browsers load the new version.
+
+The `_v1/` backup and the `fonts/` folder are not uploaded (see `.gitignore`).
+
+### Using your own domain later
+
+If you buy a domain such as designerasit.com, add it under the repository's Settings → Pages → Custom domain, and follow GitHub's DNS instructions.
 
 ## Preview on your Mac
 
