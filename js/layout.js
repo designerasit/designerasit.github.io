@@ -21,6 +21,7 @@
     header.outerHTML = `
       <div class="topbar">
         <span class="live"><i class="live-dot"></i><span data-text="status"></span></span>
+        ${S.plugin && S.plugin.show && S.plugin.name ? `<a class="topbar-new" href="index.html#plugin"><b>New</b> ${S.plugin.name} ↗</a>` : ''}
         <span class="clock"><span id="clock">--:--</span> <span data-text="timezoneLabel"></span></span>
       </div>
       <header class="nav" id="top">

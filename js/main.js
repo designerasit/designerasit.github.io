@@ -105,6 +105,41 @@
   const greet = $('#greet');
   if (greet && S.greetings && S.greetings.length) { greet.textContent = S.greetings[0]; rotate(greet, S.greetings, 1800); }
 
+  /* ---------- featured plugin (home) ---------- */
+  const pluginEl = $('#plugin');
+  const P = S.plugin || {};
+  if (pluginEl && P.show) {
+    const ph = (val, text) => (val ? esc(val) : `<span class="ph">${esc(text)}</span>`);
+    const feats = (P.features && P.features.length) ? P.features : ['', '', ''];
+    const mediaHtml = P.video
+      ? `<video src="${esc(P.video)}" ${P.image ? `poster="${esc(P.image)}"` : ''} autoplay muted loop playsinline preload="metadata"></video>`
+      : P.image
+        ? `<img src="${esc(P.image)}" alt="${esc(P.name || 'Plugin')} preview" loading="lazy">`
+        : placeholder('Add plugin cover or demo video');
+    const buy = P.link
+      ? `<a class="btn btn-dark" href="${esc(P.link)}" target="_blank" rel="noopener">Get it${P.price ? ` — ${esc(P.price)}` : ''} ↗</a>`
+      : `<a class="btn btn-dark" href="${waLink(`Hi Asit, please tell me when ${P.name || 'your new plugin'} is available.`)}" target="_blank" rel="noopener">Notify me ↗</a>`;
+    pluginEl.innerHTML = `
+      <div class="plugin reveal">
+        <div class="plugin-copy">
+          <div class="plugin-tags">
+            <span class="plugin-badge"><i aria-hidden="true"></i>${esc(P.badge || 'New plugin')}</span>
+            <span class="plugin-soft">${ph(P.software, 'Software')}</span>
+          </div>
+          <h2 class="plugin-name">${ph(P.name, 'Your plugin name')}</h2>
+          <p class="plugin-tagline">${ph(P.tagline, 'One line about what it does and who it is for.')}</p>
+          <ul class="plugin-feats">${feats.map((f, i) => `<li>${ph(f, `Key feature ${i + 1}`)}</li>`).join('')}</ul>
+          <div class="plugin-actions">
+            ${buy}
+            ${P.demo ? `<a class="btn btn-line" href="${esc(P.demo)}" target="_blank" rel="noopener">Watch demo ▶</a>` : ''}
+            <span class="plugin-price">${P.link ? '' : ph(P.price, 'Price')}</span>
+          </div>
+        </div>
+        <div class="plugin-media${P.image && !P.video ? ' is-natural' : ''}">${mediaHtml}</div>
+      </div>`;
+    pluginEl.hidden = false;
+  }
+
   /* statement with highlighted words */
   const statement = $('#statement');
   if (statement) statement.innerHTML = esc(S.statement || '').replace(/\*(.+?)\*/g, '<mark>$1</mark>');

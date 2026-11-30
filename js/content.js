@@ -44,6 +44,32 @@ window.SITE = {
   googleRating: "5.0",
   googleReviews: "8",
 
+  /* ---------- Featured plugin (big highlighted section on the Home page) ----------
+     show: true shows the section. Empty fields show grey placeholder text so you can see where they go.
+     link: where people buy/download it. Leave "" to show a "Notify me" button that opens WhatsApp.
+     demo: optional link to a demo video (YouTube, Instagram Reel).
+     image or video: picture or short silent loop shown on the right, e.g. "images/plugin/cover.jpg" or "images/plugin/demo.mp4".
+     When name is filled in, a "New: <name>" link also appears in the top bar of every page.
+  */
+  plugin: {
+    show: true,
+    badge: "Coming soon",
+    name: "Asit's Motion Studio",
+    tagline: "Effects, transitions, text animations and presets for After Effects. Browse them in one panel and apply in one click.",
+    software: "After Effects plugin",
+    price: "$10 / month at launch",
+    link: "",
+    demo: "",
+    image: "images/plugin/motion-studio-presets.png",
+    video: "",
+    features: [
+      "One click to apply, one Undo to take it back",
+      "Everything it adds is normal After Effects content you can edit",
+      "Save your own looks as presets and reuse them",
+      "One subscription works on 2 devices"
+    ]
+  },
+
   /* ---------- Big statement under the hero ----------
      Words wrapped in *stars* get the green highlight.
   */
@@ -125,6 +151,7 @@ window.SITE = {
      The home page shows the first 4; the Shop page shows them all.
   */
   shop: [
+    { name: "Asit's Motion Studio", price: "$10 / month", tag: "After Effects", image: "images/plugin/motion-studio-presets.png", link: "", desc: "My After Effects plugin: effects, transitions, text animations and presets in one panel. Coming soon." },
     { name: "Club Flyer Template Pack", price: "", tag: "PSD", image: "", link: "", desc: "Editable club night flyers in feed and story sizes." },
     { name: "3D Text Effects Pack",     price: "", tag: "PSD", image: "", link: "", desc: "Gold, chrome and neon text styles. Type your words, done." },
     { name: "Motion Flyer Templates",   price: "", tag: "After Effects", image: "", link: "", desc: "Swap the photo and text, export a Reel-ready flyer." },

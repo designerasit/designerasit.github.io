@@ -23,6 +23,30 @@ window.POST_CATEGORIES = ["Design ideas", "Tips & tricks", "Tools & plugins", "N
 
 window.POSTS = [
   {
+    slug: "asits-motion-studio-coming-soon",
+    title: "Asit's Motion Studio: my After Effects plugin is coming",
+    category: "News",
+    date: "2026-11-30",
+    read: 2,
+    excerpt: "I've been building my own After Effects plugin: effects, transitions, text animations and presets in one panel, applied in one click.",
+    cover: "images/plugin/motion-studio-presets.png",
+    body: [
+      "For years I've rebuilt the same animations again and again for client flyers and motion work. So I'm turning them into a tool: Asit's Motion Studio, a panel inside After Effects.",
+      { h: "What it does" },
+      { list: [
+        "Browse effects, transitions, text animations and presets in one panel",
+        "Apply any of them to your layers in one click",
+        "Take it back with a single Undo if you don't like it",
+        "Everything it adds is normal After Effects content, so you can keep editing it",
+        "Save your own looks as presets and reuse them on the next project"
+      ] },
+      { img: "images/plugin/motion-studio-presets.png", caption: "Some of the looks in the panel: text reveals, glitch, neon, light leaks, wipes and more." },
+      { h: "Price" },
+      "The plan is a simple subscription: $10 a month, usable on 2 devices, cancel any time.",
+      { tip: "Want to know the moment it's ready? Tap \"Notify me\" on the home page or message me on WhatsApp and I'll let you know first." }
+    ]
+  },
+  {
     slug: "new-years-eve-flyer-ideas-2026",
     title: "New Year's Eve flyer ideas for 2026",
     category: "Design ideas",
