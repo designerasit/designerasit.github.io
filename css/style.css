@@ -763,3 +763,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .plugin-media.is-natural { aspect-ratio: auto; background: #0e1206; }
 .plugin-media.is-natural img { height: auto; }
 .plugin-badge.is-soon { background: var(--ink); }
+
+/* ---------- Work page: sub-category filters ---------- */
+.subfilters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(28px, 4vw, 48px); }
+.subfilters[hidden] { display: none; }
+.subchip { border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-size: 14px; color: var(--muted); transition: border-color .2s, color .2s, background .2s; }
+.subchip:hover { border-color: var(--lime); color: var(--text); }
+.subchip.is-active { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+
+/* ---------- Home poster wall on phones: swipe one poster at a time ---------- */
+.wall.is-slider {
+  display: flex; align-items: flex-start; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  margin-inline: calc(var(--pad) * -1); padding-inline: 11%; scroll-padding-inline: 11%;
+}
+.wall.is-slider::-webkit-scrollbar { display: none; }
+.wall.is-slider .poster { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.js .wall.is-slider .poster.reveal { opacity: 1; transform: none; }
+.wall-dots { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.wall-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .2s, width .2s; }
+.wall-dots i.is-on { background: var(--lime); width: 22px; border-radius: 999px; }
+.wall-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 22px; }
+.wall-nav[hidden], .wall-hint[hidden] { display: none; }
+.wall-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--text); display: grid; place-items: center; transition: background .2s, border-color .2s, color .2s, opacity .2s; }
+.wall-arrow:active { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.wall-arrow:disabled { opacity: .3; }
+.wall-hint { margin-top: 12px; text-align: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.wall-hint span { display: inline-block; color: var(--lime); animation: wall-nudge 1.2s ease-in-out infinite; }
+@keyframes wall-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .wall-hint span { animation: none; } }
