@@ -30,7 +30,7 @@
           <img class="brand-word" src="images/logo-wordmark.png" alt="" width="1620" height="170">
         </a>
         <nav class="nav-links" id="nav-links" aria-label="Main">
-          ${menu.map((m, i) => `<a href="${m.href}"${page === m.id ? ' class="is-current" aria-current="page"' : ''}><sup>0${i + 1}</sup>${m.label}</a>`).join('')}
+          ${menu.map((m, i) => `<a href="${m.href}"${page === m.id ? ' class="is-current" aria-current="page"' : ''}>${m.label}</a>`).join('')}
           <a class="btn btn-small" data-wa href="#">Book a design</a>
         </nav>
         <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -73,9 +73,34 @@
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
-      <a class="wa-float" data-wa href="#" aria-label="Message on WhatsApp">
-        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.3 14.3 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5Z"/></svg>
-      </a>
+      <button class="chat-float" id="chat-float" type="button" aria-label="Open live chat" hidden>
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M6 5h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-6.4 4.8A1 1 0 0 1 7 27v-4H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm4 7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm6 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+      </button>
       <div class="cursor" id="cursor" aria-hidden="true"><span>View</span></div>`;
+  }
+
+  /* Crisp live chat: loads only when crispId is set in content.js.
+     Crisp's own bubble is hidden; the lime button above opens the chat instead, so it matches the site. */
+  const crispId = ((window.SITE && window.SITE.crispId) || '').trim();
+  const chatBtn = document.getElementById('chat-float');
+  if (chatBtn && /^[0-9a-f-]{36}$/i.test(crispId)) {
+    window.$crisp = [
+      ['safe', true],
+      ['config', 'color:theme', ['black']],
+      ['do', 'chat:hide'],
+      ['on', 'chat:closed', () => { window.$crisp.push(['do', 'chat:hide']); chatBtn.hidden = false; }],
+      ['on', 'chat:opened', () => { chatBtn.hidden = true; }],
+      ['on', 'message:received', () => { window.$crisp.push(['do', 'chat:show']); window.$crisp.push(['do', 'chat:open']); }]
+    ];
+    window.CRISP_WEBSITE_ID = crispId;
+    const s = document.createElement('script');
+    s.src = 'https://client.crisp.chat/l.js';
+    s.async = true;
+    document.head.appendChild(s);
+    chatBtn.hidden = false;
+    chatBtn.addEventListener('click', () => {
+      window.$crisp.push(['do', 'chat:show']);
+      window.$crisp.push(['do', 'chat:open']);
+    });
   }
 })();

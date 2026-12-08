@@ -15,7 +15,7 @@
 
   const imgIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>';
   const placeholder = (label) => `<div class="placeholder">${imgIcon}<span>${esc(label)}</span></div>`;
-  const typeLabel = { flyer: 'Flyer', motion: 'Motion', logo: 'Logo' };
+  const typeLabel = { flyer: 'Event flyer', corporate: 'Corporate flyer', motion: 'Motion', logo: 'Logo' };
 
   const work = (S.work || []).map((w, i) => ({ ...w, slug: w.slug || slugify(w.title) || `project-${i + 1}`, n: i + 1 }));
   const projectUrl = (w) => `project.html?p=${encodeURIComponent(w.slug)}`;
@@ -155,7 +155,6 @@
         <div class="poster-frame${w.image && !w.video ? ' is-natural' : ''}">${media(w)}<span class="poster-view" aria-hidden="true">View ↗</span></div>
         <div class="poster-meta">
           <div><strong>${esc(w.title)}</strong><span>${esc(typeLabel[w.type] || w.type)} — ${esc(w.client)}</span></div>
-          <em>${pad2(w.n)}</em>
         </div>
       </a>`).join('');
     const posters = [...tpl.content.children];
@@ -183,11 +182,8 @@
     layoutWall(true);
     window.addEventListener('resize', () => layoutWall(false));
 
-    const counts = list.reduce((acc, w) => { acc[w.type] = (acc[w.type] || 0) + 1; return acc; }, {});
     $$('.chip').forEach((chip) => {
       const f = chip.dataset.filter;
-      const sup = $('sup', chip);
-      if (sup) sup.textContent = pad2(f === 'all' ? list.length : counts[f] || 0);
       chip.addEventListener('click', () => {
         $$('.chip').forEach((c) => { c.classList.toggle('is-active', c === chip); c.setAttribute('aria-pressed', c === chip); });
         filter = f;
@@ -236,7 +232,7 @@
   if (lineup) {
     lineup.innerHTML = (S.services || []).map((s, i) => `
       <a class="act reveal ${s.headliner ? 'is-headliner' : ''}" href="${waLink(`Hi Asit, I'm interested in the ${s.name} package.`)}" target="_blank" rel="noopener">
-        <span class="act-no">0${i + 1}</span>
+        <span class="act-no" aria-hidden="true">—</span>
         <span class="act-name">${s.headliner ? '<span class="headliner-badge">Headliner</span><br>' : ''}${esc(s.name)}<small class="act-note">${esc(s.note)}</small></span>
         <span class="act-feats">${(s.features || []).map((f) => `<span>${esc(f)}</span>`).join('')}</span>
         <span class="act-side"><span class="act-price">${s.price ? esc(s.price) : 'DM for price'}</span><span class="act-go" aria-hidden="true">↗</span></span>
@@ -279,7 +275,7 @@
     const shopFilters = $('#shop-filters');
     if (shopFilters) {
       const tags = [...new Set(items.map((p) => p.tag).filter(Boolean))];
-      shopFilters.innerHTML = ['All', ...tags].map((t, i) => `<button class="chip${i === 0 ? ' is-active' : ''}" data-tag="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}<sup>${pad2(t === 'All' ? items.length : items.filter((p) => p.tag === t).length)}</sup></button>`).join('');
+      shopFilters.innerHTML = ['All', ...tags].map((t, i) => `<button class="chip${i === 0 ? ' is-active' : ''}" data-tag="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('');
       $$('.chip', shopFilters).forEach((chip) => chip.addEventListener('click', () => {
         $$('.chip', shopFilters).forEach((c) => { c.classList.toggle('is-active', c === chip); c.setAttribute('aria-pressed', c === chip); });
         $$('.product', shop).forEach((p) => {
@@ -443,7 +439,7 @@
       $$('.post-card', document).forEach((c) => requestAnimationFrame(() => c.classList.add('is-in')));
     };
     const filters = $('#blog-filters');
-    filters.innerHTML = ['All', ...CATS].map((c, i) => `<button class="chip${i === 0 ? ' is-active' : ''}" data-cat="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}<sup>${pad2(c === 'All' ? POSTS.length : POSTS.filter((p) => p.category === c).length)}</sup></button>`).join('');
+    filters.innerHTML = ['All', ...CATS].map((c, i) => `<button class="chip${i === 0 ? ' is-active' : ''}" data-cat="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
     $$('.chip', filters).forEach((chip) => chip.addEventListener('click', () => {
       $$('.chip', filters).forEach((c) => { c.classList.toggle('is-active', c === chip); c.setAttribute('aria-pressed', c === chip); });
       render(chip.dataset.cat);
