@@ -52,7 +52,7 @@ Open `js/content.js`. Everything you need to edit is in that one file:
 { title: "NYE Motion",     client: "Club XYZ", type: "motion", image: "images/work/nye-cover.jpg", video: "images/work/nye.mp4" },
 ```
 
-`type` must be `flyer`, `motion` or `logo` — that's what the filter buttons use.
+`type` must be `flyer` (event and club flyers), `corporate` (business, webinar and recognition flyers), `motion` or `logo` — that's what the filter buttons use.
 
 Put your photo in `images/` and set `photo: "images/asit.jpg"`.
 
@@ -101,3 +101,7 @@ DM Sans, loaded from Google Fonts (free, SIL Open Font License, fine for commerc
 ## Old version
 
 The first, simpler design is kept in `_v1/`. Delete that folder before uploading if you don't need it.
+
+## Live chat (Crisp)
+
+Make a free account at crisp.chat, add this website, then copy the Website ID from Settings > Website Settings > Setup instructions. Paste it into `crispId:` in `js/content.js`. A lime chat button then appears bottom-right on every page and opens the Crisp chat window. Leave `crispId: ""` to turn it off.
