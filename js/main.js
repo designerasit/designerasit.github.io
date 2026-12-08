@@ -151,21 +151,85 @@
     const list = limit ? work.slice(0, limit) : work;
     const tpl = document.createElement('template');
     tpl.innerHTML = list.map((w) => `
-      <a class="poster reveal" data-type="${esc(w.type)}" href="${projectUrl(w)}" aria-label="${esc(w.title)}, ${esc(typeLabel[w.type] || w.type)} for ${esc(w.client)}">
+      <a class="poster reveal" data-type="${esc(w.type)}" data-cat="${esc(w.category || '')}" href="${projectUrl(w)}" aria-label="${esc(w.title)}, ${esc(w.category || typeLabel[w.type] || w.type)} for ${esc(w.client)}">
         <div class="poster-frame${w.image && !w.video ? ' is-natural' : ''}">${media(w)}<span class="poster-view" aria-hidden="true">View ↗</span></div>
         <div class="poster-meta">
-          <div><strong>${esc(w.title)}</strong><span>${esc(typeLabel[w.type] || w.type)} — ${esc(w.client)}</span></div>
+          <div><strong>${esc(w.title)}</strong><span>${esc(w.category || typeLabel[w.type] || w.type)} — ${esc(w.client)}</span></div>
         </div>
       </a>`).join('');
     const posters = [...tpl.content.children];
 
     let filter = 'all';
+    let sub = 'all';
     let lastCols = 0;
+    let lastSlider = null;
     const colCount = () => (window.innerWidth > 860 ? 3 : window.innerWidth > 560 ? 2 : 1);
+    const shown = (p) => (filter === 'all' || p.dataset.type === filter) && (sub === 'all' || p.dataset.cat === sub);
+
+    /* home page on phones: one poster per swipe */
+    let dots = null;
+    const updateDots = () => {
+      if (!nav || nav.hidden) return;
+      const best = currentIndex();
+      const n = dots.children.length;
+      [...dots.children].forEach((d, i) => d.classList.toggle('is-on', i === best));
+      prevBtn.disabled = best === 0;
+      nextBtn.disabled = best >= n - 1;
+      if (hint && wall.scrollLeft > 24 && !hint.classList.contains('is-done')) { hint.classList.add('is-done'); hint.hidden = true; }
+    };
+    let nav = null, prevBtn = null, nextBtn = null, hint = null;
+    const visPosters = () => posters.filter((p) => !p.classList.contains('is-hidden'));
+    const currentIndex = () => {
+      const vis = visPosters();
+      const mid = wall.scrollLeft + wall.clientWidth / 2;
+      let best = 0, bestD = Infinity;
+      vis.forEach((p, i) => { const d = Math.abs(p.offsetLeft - wall.offsetLeft + p.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+      return best;
+    };
+    const goTo = (i) => {
+      const vis = visPosters();
+      const p = vis[Math.max(0, Math.min(vis.length - 1, i))];
+      if (!p) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      wall.scrollTo({ left: p.offsetLeft - wall.offsetLeft - (wall.clientWidth - p.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const buildDots = (count) => {
+      if (!nav) {
+        nav = document.createElement('div');
+        nav.className = 'wall-nav';
+        const arrow = (dir, label) => `<button class="wall-arrow" type="button" data-dir="${dir}" aria-label="${label}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+        nav.innerHTML = `${arrow(-1, 'Previous poster')}<div class="wall-dots" aria-hidden="true"></div>${arrow(1, 'Next poster')}`;
+        wall.after(nav);
+        dots = $('.wall-dots', nav);
+        [prevBtn, nextBtn] = $$('.wall-arrow', nav);
+        prevBtn.addEventListener('click', () => goTo(currentIndex() - 1));
+        nextBtn.addEventListener('click', () => goTo(currentIndex() + 1));
+        hint = document.createElement('p');
+        hint.className = 'wall-hint';
+        hint.innerHTML = 'Swipe <span aria-hidden="true">→</span>';
+        nav.after(hint);
+      }
+      dots.innerHTML = count > 1 ? Array.from({ length: count }, () => '<i></i>').join('') : '';
+      nav.hidden = count < 2;
+      hint.hidden = count < 2 || hint.classList.contains('is-done');
+      updateDots();
+    };
+    wall.addEventListener('scroll', () => requestAnimationFrame(updateDots), { passive: true });
+
     const layoutWall = (force) => {
       const n = colCount();
-      if (!force && n === lastCols) return;
-      lastCols = n;
+      const slider = !!limit && n === 1;
+      if (!force && n === lastCols && slider === lastSlider) return;
+      lastCols = n; lastSlider = slider;
+      wall.classList.toggle('is-slider', slider);
+      if (slider) {
+        posters.forEach((p) => p.classList.toggle('is-hidden', !shown(p)));
+        wall.replaceChildren(...posters);
+        wall.scrollLeft = 0;
+        buildDots(posters.filter((p) => !p.classList.contains('is-hidden')).length);
+        return;
+      }
+      if (nav) { nav.hidden = true; hint.hidden = true; }
       const cols = Array.from({ length: n }, (_, c) => {
         const col = document.createElement('div');
         col.className = 'wall-col' + (n > 1 && c === 1 ? ' is-offset' : '');
@@ -173,7 +237,7 @@
       });
       let k = 0;
       posters.forEach((p) => {
-        const show = filter === 'all' || p.dataset.type === filter;
+        const show = shown(p);
         p.classList.toggle('is-hidden', !show);
         if (show) { cols[k % n].appendChild(p); k++; } else { cols[0].appendChild(p); }
       });
@@ -182,11 +246,30 @@
     layoutWall(true);
     window.addEventListener('resize', () => layoutWall(false));
 
-    $$('.chip').forEach((chip) => {
+    /* second row of filters: sub-categories of the chosen type (Work page) */
+    const subBox = $('#subfilters');
+    const renderSub = () => {
+      if (!subBox) return;
+      const cats = [...new Set(list.filter((w) => filter !== 'all' && w.type === filter && w.category).map((w) => w.category))];
+      if (cats.length < 2) { subBox.hidden = true; subBox.innerHTML = ''; return; }
+      subBox.hidden = false;
+      subBox.innerHTML = ['All', ...cats].map((c, i) => `<button class="subchip${i === 0 ? ' is-active' : ''}" data-sub="${i === 0 ? 'all' : esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
+      $$('.subchip', subBox).forEach((btn) => btn.addEventListener('click', () => {
+        $$('.subchip', subBox).forEach((c) => { c.classList.toggle('is-active', c === btn); c.setAttribute('aria-pressed', c === btn); });
+        sub = btn.dataset.sub;
+        layoutWall(true);
+        posters.forEach((p) => p.classList.add('is-in'));
+      }));
+    };
+
+    const chips = $$('.chip[data-filter]');
+    chips.forEach((chip) => {
       const f = chip.dataset.filter;
       chip.addEventListener('click', () => {
-        $$('.chip').forEach((c) => { c.classList.toggle('is-active', c === chip); c.setAttribute('aria-pressed', c === chip); });
+        chips.forEach((c) => { c.classList.toggle('is-active', c === chip); c.setAttribute('aria-pressed', c === chip); });
         filter = f;
+        sub = 'all';
+        renderSub();
         layoutWall(true);
         posters.forEach((p) => p.classList.add('is-in'));
       });
