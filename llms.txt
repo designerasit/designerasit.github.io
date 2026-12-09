@@ -28,12 +28,7 @@ Key facts:
 ## Blog
 
 - [Asit's Motion Studio: my After Effects plugin is coming](https://designerasit.github.io/post.html?p=asits-motion-studio-coming-soon): what the plugin does and the planned price
-- [New Year's Eve flyer ideas for 2026](https://designerasit.github.io/post.html?p=new-years-eve-flyer-ideas-2026): six design directions for NYE event flyers
-- [5 flyer mistakes that make your event look cheap](https://designerasit.github.io/post.html?p=flyer-mistakes-that-look-cheap): common flyer problems and how to fix them
-- [Turning a static flyer into a motion flyer](https://designerasit.github.io/post.html?p=static-to-motion-what-to-animate-first): what to animate first and how long a motion flyer should be
-- [Photoshop features I use on every flyer](https://designerasit.github.io/post.html?p=photoshop-features-i-use-on-every-flyer): Smart Objects, adjustment layers, artboards, layer styles and Content-Aware Fill
-- [What to send your designer for a fast flyer](https://designerasit.github.io/post.html?p=what-to-send-your-designer): a checklist of event details and files for a flyer brief
-- [The new Designer Asit website is live](https://designerasit.github.io/post.html?p=new-website-is-live): what's on the website
+- [Photoshop 2027: the new features that matter for flyer designers](https://designerasit.github.io/post.html?p=photoshop-2027-new-features-for-flyer-designers): the Photoshop 2027 features most useful for flyer and poster work, with credit costs
 
 ## Optional
 
