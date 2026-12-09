@@ -1,0 +1,12 @@
+# The site itself has no packages to update. This keeps the GitHub Actions used by the
+# workflows (pinned to exact commits) up to date with security fixes.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
