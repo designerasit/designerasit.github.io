@@ -93,8 +93,7 @@ window.POSTS = [
       { tip: "The free features are the safest upgrade: Denoise for JPEGs, Quick Compare, custom placeholder text and faster saving cost nothing." },
       { h: "Should you update?" },
       "Yes. The free features alone are worth it, and the Beta installs next to your normal Photoshop, so you can try Convert to Text Layers and Mockups without risking client work. Update from the Creative Cloud app under Apps.",
-      "The feature details and credit costs here are based on Adobe's release and on PiXimperfect's full guide by Unmesh Dinda, which covers all 21 features with a video walkthrough.",
-      { link: "https://www.piximperfect.com/blog/photoshop-2027-new-features", label: "Read PiXimperfect's full guide to all 21 features" }
+      "Credit costs are the ones Adobe listed in November 2026 and they can change, so check the Generative Credits Usage panel before you rely on them."
     ]
   }
 ];
