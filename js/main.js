@@ -529,7 +529,10 @@
     const featured = $('#blog-featured');
     const empty = $('#blog-empty');
     const total = $('#post-total');
-    if (total) total.textContent = pad2(POSTS.length);
+    if (total) {
+      total.textContent = pad2(POSTS.length);
+      if (POSTS.length === 1 && total.nextSibling) total.nextSibling.textContent = ' post';
+    }
     const render = (cat) => {
       const all = cat === 'All';
       const list = all ? POSTS.slice(1) : POSTS.filter((p) => p.category === cat);
@@ -569,6 +572,7 @@
       if (b.h) return `<h2>${esc(b.h)}</h2>`;
       if (b.list) return `<ul>${b.list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`;
       if (b.tip) return `<aside class="post-tip"><strong>Tip</strong><p>${esc(b.tip)}</p></aside>`;
+      if (b.link) return httpsUrl(b.link) ? `<p><a href="${esc(httpsUrl(b.link))}" target="_blank" rel="noopener">${esc(b.label || b.link)} ↗</a></p>` : '';
       if (b.quote) return `<blockquote>${esc(b.quote)}</blockquote>`;
       if (safeUrl(b.img)) return `<figure><img src="${esc(safeUrl(b.img))}" alt="${esc(b.caption || '')}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
       return '';
