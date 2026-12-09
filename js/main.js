@@ -8,8 +8,22 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const get = (path) => path.split('.').reduce((o, k) => (o ? o[k] : undefined), S);
-  const waLink = (msg) => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg || S.whatsappMessage || '')}`;
-  const tel = `tel:+${String(S.whatsapp || '').replace(/\D/g, '')}`;
+  /* Values from content.js end up in href/src. Only same-site paths and https links are let through,
+     so a typo or a pasted "javascript:" link can never become a clickable script. */
+  const safeUrl = (u) => {
+    const s = String(u ?? '').trim();
+    if (!s) return '';
+    try {
+      const url = new URL(s, location.href);
+      if (url.protocol === 'https:' || (url.origin === location.origin && /^https?:$/.test(url.protocol))) return s;
+    } catch (e) { /* not a URL */ }
+    return '';
+  };
+  const httpsUrl = (u) => { const s = safeUrl(u); return /^https:\/\//i.test(s) ? s : ''; };
+  const handle = (h) => String(h || '').replace(/[^\w.]/g, '');
+  const waNumber = String(S.whatsapp || '').replace(/\D/g, '');
+  const waLink = (msg) => `https://wa.me/${waNumber}?text=${encodeURIComponent(msg || S.whatsappMessage || '')}`;
+  const tel = `tel:+${waNumber}`;
   const pad2 = (n) => String(n).padStart(2, '0');
   const slugify = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -17,7 +31,7 @@
   const placeholder = (label) => `<div class="placeholder">${imgIcon}<span>${esc(label)}</span></div>`;
   const typeLabel = { flyer: 'Event flyer', corporate: 'Corporate flyer', motion: 'Motion', logo: 'Logo' };
 
-  const work = (S.work || []).map((w, i) => ({ ...w, slug: w.slug || slugify(w.title) || `project-${i + 1}`, n: i + 1 }));
+  const work = (S.work || []).map((w, i) => ({ ...w, image: safeUrl(w.image), video: safeUrl(w.video), gallery: (w.gallery || []).map(safeUrl), slug: w.slug || slugify(w.title) || `project-${i + 1}`, n: i + 1 }));
   const projectUrl = (w) => `project.html?p=${encodeURIComponent(w.slug)}`;
   const media = (w, opts = {}) => {
     if (w.video) return `<video src="${esc(w.video)}" ${w.image ? `poster="${esc(w.image)}"` : ''} autoplay muted loop playsinline preload="metadata"${opts.controls ? ' controls' : ''}></video>`;
@@ -57,8 +71,8 @@
   $$('[data-text]').forEach((el) => { el.textContent = get(el.dataset.text) ?? ''; });
   $$('[data-wa]').forEach((el) => { el.href = waLink(); el.target = '_blank'; el.rel = 'noopener'; });
   $$('.js-tel').forEach((a) => { a.href = tel; });
-  $$('.js-ig').forEach((a) => { a.href = `https://www.instagram.com/${S.instagram}`; if (!a.textContent.trim()) a.textContent = `@${S.instagram}`; a.target = '_blank'; a.rel = 'noopener'; });
-  $$('.js-map').forEach((a) => { a.href = S.mapLink || '#'; a.target = '_blank'; a.rel = 'noopener'; });
+  $$('.js-ig').forEach((a) => { a.href = `https://www.instagram.com/${handle(S.instagram)}`; if (!a.textContent.trim()) a.textContent = `@${handle(S.instagram)}`; a.target = '_blank'; a.rel = 'noopener'; });
+  $$('.js-map').forEach((a) => { a.href = httpsUrl(S.mapLink) || '#'; a.target = '_blank'; a.rel = 'noopener'; });
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 
@@ -107,7 +121,9 @@
 
   /* ---------- featured plugin (home) ---------- */
   const pluginEl = $('#plugin');
-  const P = S.plugin || {};
+  const P = { ...(S.plugin || {}) };
+  ['link', 'demo'].forEach((k) => { P[k] = httpsUrl(P[k]); });
+  ['image', 'video'].forEach((k) => { P[k] = safeUrl(P[k]); });
   if (pluginEl && P.show) {
     const ph = (val, text) => (val ? esc(val) : `<span class="ph">${esc(text)}</span>`);
     const feats = (P.features && P.features.length) ? P.features : ['', '', ''];
@@ -343,7 +359,8 @@
     const limit = +(shop.dataset.limit || 0);
     const full = shop.dataset.full === 'true';
     const items = limit ? (S.shop || []).slice(0, limit) : (S.shop || []);
-    shop.innerHTML = items.map((p) => {
+    shop.innerHTML = items.map((item) => {
+      const p = { ...item, link: httpsUrl(item.link), image: safeUrl(item.image) };
       const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)} preview" loading="lazy">` : placeholder('Add product preview');
       const price = p.link ? `<span class="product-price">${p.price ? esc(p.price) : 'Buy'}</span>` : '<span class="product-price is-soon">Coming soon</span>';
       const desc = full && p.desc ? `<p class="product-desc">${esc(p.desc)}</p>` : '';
@@ -378,7 +395,7 @@
 
   const fp = $('#freepack-form');
   if (fp) {
-    const action = get('freePack.formAction');
+    const action = httpsUrl(get('freePack.formAction'));
     if (action) fp.action = action;
     else fp.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -407,7 +424,7 @@
         </figure>`;
       }).join('');
       if (badge && S.googleRating) {
-        badge.href = S.mapLink || '#';
+        badge.href = httpsUrl(S.mapLink) || '#';
         $('#g-rating').textContent = S.googleRating;
         $('#g-count').textContent = S.googleReviews || '';
       } else if (badge) badge.remove();
@@ -415,7 +432,7 @@
       if (badge) badge.remove();
       if (S.googleRating) {
         reviews.classList.add('is-rating');
-        reviews.innerHTML = `<a class="rating-card reveal" href="${esc(S.mapLink || '#')}" target="_blank" rel="noopener">
+        reviews.innerHTML = `<a class="rating-card reveal" href="${esc(httpsUrl(S.mapLink) || '#')}" target="_blank" rel="noopener">
           <span class="rating-num">${esc(S.googleRating)}</span>
           <span class="rating-body">
             <span class="rating-stars" aria-hidden="true">★★★★★</span>
@@ -432,10 +449,10 @@
   /* ---------- about bits ---------- */
   const aboutCopy = $('#about-copy');
   if (aboutCopy) aboutCopy.innerHTML = (S.about || []).map((p) => `<p>${esc(p)}</p>`).join('');
-  $$('.js-photo').forEach((el) => { el.innerHTML = S.photo ? `<img src="${esc(S.photo)}" alt="Asit" loading="lazy">` : placeholder('Add your photo'); });
+  $$('.js-photo').forEach((el) => { el.innerHTML = safeUrl(S.photo) ? `<img src="${esc(safeUrl(S.photo))}" alt="Asit" loading="lazy">` : placeholder('Add your photo'); });
   const igPersonal = $('#ig-personal-link');
   if (igPersonal) {
-    if (S.instagramPersonal) { igPersonal.href = `https://www.instagram.com/${S.instagramPersonal}`; igPersonal.textContent = `@${S.instagramPersonal}`; }
+    if (S.instagramPersonal) { igPersonal.href = `https://www.instagram.com/${handle(S.instagramPersonal)}`; igPersonal.textContent = `@${handle(S.instagramPersonal)}`; }
     else igPersonal.remove();
   }
   const tools = $('#tools');
@@ -452,11 +469,11 @@
 
   /* ---------- studio / contact ---------- */
   const mail = $('#email-link');
-  if (mail) { if (S.email) mail.href = `mailto:${S.email}`; else mail.closest('li').remove(); }
+  if (mail) { if (S.email) mail.href = `mailto:${encodeURI(String(S.email).trim())}`; else mail.closest('li').remove(); }
   const hours = $('[data-text="hours"]');
   if (hours && !S.hours) hours.closest('li').remove();
   const frame = $('#map-frame');
-  if (frame) { if (S.mapEmbed) frame.src = S.mapEmbed; else frame.closest('.venue-map').remove(); }
+  if (frame) { if (httpsUrl(S.mapEmbed)) frame.src = httpsUrl(S.mapEmbed); else frame.closest('.venue-map').remove(); }
 
   const form = $('#enquiry');
   if (form) {
@@ -487,7 +504,7 @@
   const postUrl = (p) => `post.html?p=${encodeURIComponent(p.slug)}`;
   const markSvg = '<svg viewBox="0 0 1180 1120" aria-hidden="true"><path d="M18 1103 L629 18 L842 446 L529 641 L714 450 L499 450 L268 846 L879 540 L1160 1103 L780 1103 L978 1011 L819 707 Z"/></svg>';
   const postCover = (p, big) => {
-    if (p.cover) return `<div class="post-cover"><img src="${esc(p.cover)}" alt="" loading="${big ? 'eager' : 'lazy'}"></div>`;
+    if (safeUrl(p.cover)) return `<div class="post-cover"><img src="${esc(safeUrl(p.cover))}" alt="" loading="${big ? 'eager' : 'lazy'}"></div>`;
     const tone = Math.max(0, CATS.indexOf(p.category)) % 4;
     return `<div class="post-cover is-text tone-${tone}">
       <span class="pc-cat">${esc(p.category)}</span>
@@ -553,7 +570,7 @@
       if (b.list) return `<ul>${b.list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`;
       if (b.tip) return `<aside class="post-tip"><strong>Tip</strong><p>${esc(b.tip)}</p></aside>`;
       if (b.quote) return `<blockquote>${esc(b.quote)}</blockquote>`;
-      if (b.img) return `<figure><img src="${esc(b.img)}" alt="${esc(b.caption || '')}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
+      if (safeUrl(b.img)) return `<figure><img src="${esc(safeUrl(b.img))}" alt="${esc(b.caption || '')}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
       return '';
     }).join('');
     $('#share-wa').href = `https://wa.me/?text=${encodeURIComponent(`${p.title} — ${location.href}`)}`;

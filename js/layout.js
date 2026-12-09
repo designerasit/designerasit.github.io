@@ -3,7 +3,22 @@
   Edit the menu here once and it changes on all pages.
 */
 (function () {
+  /* Partial clickjacking guard. GitHub Pages cannot send X-Frame-Options / frame-ancestors headers,
+     so if another site loads this one inside a frame we break out, or hide the page if we can't. */
+  if (window.top !== window.self) {
+    let sameSite = false;
+    try { sameSite = window.top.location.origin === window.location.origin; } catch (e) { sameSite = false; }
+    if (!sameSite) {
+      document.documentElement.style.display = 'none';
+      try { window.top.location = window.location.href; } catch (e) { /* stay hidden */ }
+      return;
+    }
+  }
+
   const S = window.SITE || {};
+  const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const igHandle = String(S.instagram || '').replace(/[^\w.]/g, '');
+  const mapLink = /^https:\/\//i.test(String(S.mapLink || '').trim()) ? String(S.mapLink).trim() : '';
   const page = document.body.dataset.page || '';
   const MARK = 'M18 1103 L629 18 L842 446 L529 641 L714 450 L499 450 L268 846 L879 540 L1160 1103 L780 1103 L978 1011 L819 707 Z';
 
@@ -21,7 +36,7 @@
     header.outerHTML = `
       <div class="topbar">
         <span class="live"><i class="live-dot"></i><span data-text="status"></span></span>
-        ${S.plugin && S.plugin.show && S.plugin.name ? `<a class="topbar-new" href="index.html#plugin"><b>New</b> ${S.plugin.name} ↗</a>` : ''}
+        ${S.plugin && S.plugin.show && S.plugin.name ? `<a class="topbar-new" href="index.html#plugin"><b>New</b> ${esc(S.plugin.name)} ↗</a>` : ''}
         <span class="clock"><span id="clock">--:--</span> <span data-text="timezoneLabel"></span></span>
       </div>
       <header class="nav" id="top">
@@ -55,13 +70,13 @@
           </div>
           <div class="footer-col">
             <p class="kicker">Follow</p>
-            <a href="https://www.instagram.com/${S.instagram}" target="_blank" rel="noopener">Instagram ↗</a>
-            ${S.mapLink ? `<a href="${S.mapLink}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}
+            <a href="https://www.instagram.com/${igHandle}" target="_blank" rel="noopener">Instagram ↗</a>
+            ${mapLink ? `<a href="${esc(mapLink)}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}
           </div>
           <div class="footer-col">
             <p class="kicker">Studio</p>
-            <span>${S.city || ''}</span>
-            <a class="js-tel" href="#">${S.phone || ''}</a>
+            <span>${esc(S.city || '')}</span>
+            <a class="js-tel" href="#">${esc(S.phone || '')}</a>
           </div>
         </div>
         <div class="footer-big" aria-hidden="true">
