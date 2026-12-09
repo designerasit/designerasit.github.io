@@ -58,7 +58,7 @@ window.POSTS = [
     date: "2026-12-09",
     read: 10,
     excerpt: "Photoshop 2027 landed with 21 new features. Here are the ones a flyer and poster designer will actually use: what each one does, where to find it, the steps, and what it costs in credits.",
-    cover: "",
+    cover: "images/blog/ps2027-cover.webp",
     body: [
       "Adobe released **Photoshop 2027** (version 28.0) at Adobe MAX on November 10, 2026, together with **Camera Raw 19** and a new **Photoshop Beta** (28.1). Between the three there are 21 new features. Most of my work is flyers, posters and motion flyers, so this is not the full list. It's a step-by-step guide to the eleven that change a flyer designer's day.",
       { h: "At a glance" },
