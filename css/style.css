@@ -700,7 +700,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .post-body li { position: relative; padding-left: 28px; color: #d6d6cf; }
 .post-body li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); }
 .post-body blockquote { font-size: clamp(24px, 2.8vw, 34px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.25; border-left: 3px solid var(--lime); padding-left: 24px; margin: 40px 0; }
-.post-body figure img { width: 100%; height: auto; border-radius: 2px; }
+.post-body figure img { width: auto; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .post-body figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
 .post-tip { background: var(--lime); color: var(--ink); border-radius: var(--radius); padding: 22px 26px; margin-top: 36px !important; }
 .post-tip strong { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
@@ -793,6 +793,31 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .wall-hint span { display: inline-block; color: var(--lime); animation: wall-nudge 1.2s ease-in-out infinite; }
 @keyframes wall-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .wall-hint span { animation: none; } }
+
+/* ===== Blog post: feature headers, numbered steps, watch-out boxes ===== */
+.post-body strong { color: var(--text); font-weight: 700; }
+.post-arrow { font-style: normal; color: var(--lime); font-weight: 700; }
+.post-feature { margin-top: clamp(56px, 7vw, 88px) !important; padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); display: grid; gap: 14px; }
+.post-body .post-feature h2 { margin: 0; display: flex; align-items: center; gap: 16px; font-size: clamp(26px, 3vw, 38px); }
+.pf-no { flex: none; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 10px; background: var(--lime); color: var(--ink); font-size: .68em; font-weight: 700; letter-spacing: 0; }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-tags span { font-size: 14px; line-height: 1.3; padding: 6px 14px; border-radius: 999px; background: var(--bg-3); color: var(--text); }
+.pf-tags span.is-paid { background: var(--lime); color: var(--ink); font-weight: 500; }
+.pf-where { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 15px; }
+.pf-where span { color: var(--muted); }
+.pf-where b { font-weight: 500; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px; }
+.post-steps { list-style: none; counter-reset: step; display: grid; gap: 14px; }
+.post-body .post-steps li { counter-increment: step; padding-left: 46px; }
+.post-body .post-steps li::before { content: counter(step); top: .1em; left: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1; }
+.post-warn { background: var(--bg-2); border-left: 4px solid var(--lime); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 24px; margin-top: 30px !important; }
+.post-warn > strong { display: inline-block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: var(--text); color: var(--ink); border-radius: 999px; padding: 3px 12px; margin-right: 10px; }
+.post-warn > b { font-size: 17px; color: var(--text); }
+.post-body .post-warn p { margin-top: 8px; font-size: 16px; line-height: 1.6; }
+.post-tip strong { color: var(--ink); }
+@media (max-width: 560px) {
+  .post-body .post-feature h2 { align-items: flex-start; gap: 12px; }
+  .post-body .post-steps li { padding-left: 40px; }
+}
 
 /* ===== Blog index page: light "paper" theme with a magazine layout =====
    Scoped to <main class="blog-index"> in blog.html, so posts and other pages keep the dark theme. */
