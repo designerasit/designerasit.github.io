@@ -105,3 +105,10 @@ The first, simpler design is kept in `_v1/`. Delete that folder before uploading
 ## Live chat (Crisp)
 
 Make a free account at crisp.chat, add this website, then copy the Website ID from Settings > Website Settings > Setup instructions. Paste it into `crispId:` in `js/content.js`. A lime chat button then appears bottom-right on every page and opens the Crisp chat window. Leave `crispId: ""` to turn it off.
+
+## Security
+
+- Every page has a Content-Security-Policy `<meta>` tag near the top of `<head>`. It only allows scripts from this site and Crisp chat, fonts from Google Fonts, and the Google Maps frame. If you add another outside tool (analytics, a video embed, an email form script), add its address to that tag on every page or the browser will block it.
+- Links and image paths in `js/content.js` must be a path inside this site (`images/...`) or start with `https://`. Anything else is ignored.
+- Never put passwords, API keys or tokens in this repo. It is public. The Crisp Website ID is meant to be public.
+- Checks run on GitHub for every change (`.github/workflows`): JavaScript syntax, the rules in `.github/scripts/check-site.mjs`, a secret scan and CodeQL. Run the rules locally with `node .github/scripts/check-site.mjs`.

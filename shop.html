@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://client.crisp.chat https://settings.crisp.chat; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://client.crisp.chat; font-src 'self' https://fonts.gstatic.com https://client.crisp.chat; img-src 'self' data: blob: https://client.crisp.chat https://image.crisp.chat https://storage.crisp.chat; media-src 'self' https://client.crisp.chat; connect-src 'self' https://client.crisp.chat https://storage.crisp.chat wss://client.relay.crisp.chat wss://stream.relay.crisp.chat; frame-src https://www.google.com https://game.crisp.chat; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shop | Designer Asit</title>
   <meta name="description" content="Flyer templates, 3D text effects, motion flyer templates and overlays by Designer Asit. Instant download.">
@@ -48,7 +50,7 @@
         </div>
         <form class="freepack-form" id="freepack-form" method="post" target="_blank">
           <label class="sr-only" for="fp-email">Email address</label>
-          <input id="fp-email" name="email" type="email" placeholder="you@email.com" required>
+          <input id="fp-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@email.com" required>
           <button class="btn btn-dark" type="submit">Get it free</button>
         </form>
       </div>
@@ -67,7 +69,7 @@
   <div id="site-footer"></div>
 
   <script src="js/content.js?v=22"></script>
-  <script src="js/layout.js?v=9"></script>
-  <script src="js/main.js?v=11"></script>
+  <script src="js/layout.js?v=10"></script>
+  <script src="js/main.js?v=12"></script>
 </body>
 </html>
