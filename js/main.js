@@ -567,11 +567,20 @@
     $('#post-title').textContent = p.title;
     $('#post-excerpt').textContent = p.excerpt || '';
     $('#post-cover').innerHTML = postCover(p, true);
+    /* escape first, then allow **bold** and turn "A > B" menu paths into arrows */
+    const rich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/ &gt; /g, ' <i class="post-arrow" aria-hidden="true">›</i> ');
     $('#post-body').innerHTML = (p.body || []).map((b) => {
-      if (typeof b === 'string') return `<p>${esc(b)}</p>`;
+      if (typeof b === 'string') return `<p>${rich(b)}</p>`;
+      if (b.feature) return `<header class="post-feature">
+        <h2><span class="pf-no">${esc(b.n || '')}</span>${esc(b.feature)}</h2>
+        <p class="pf-tags">${b.app ? `<span>${esc(b.app)}</span>` : ''}${b.cost ? `<span class="${/^no /i.test(b.cost) ? '' : 'is-paid'}">${esc(b.cost)}</span>` : ''}</p>
+        ${b.where ? `<p class="pf-where"><span>Where to find it</span><b>${rich(b.where)}</b></p>` : ''}
+      </header>`;
       if (b.h) return `<h2>${esc(b.h)}</h2>`;
-      if (b.list) return `<ul>${b.list.map((li) => `<li>${esc(li)}</li>`).join('')}</ul>`;
-      if (b.tip) return `<aside class="post-tip"><strong>Tip</strong><p>${esc(b.tip)}</p></aside>`;
+      if (b.steps) return `<ol class="post-steps">${b.steps.map((li) => `<li>${rich(li)}</li>`).join('')}</ol>`;
+      if (b.list) return `<ul>${b.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>`;
+      if (b.tip) return `<aside class="post-tip"><strong>Tip</strong><p>${rich(b.tip)}</p></aside>`;
+      if (b.warn) return `<aside class="post-warn"><strong>Watch out</strong>${b.title ? `<b>${esc(b.title)}</b>` : ''}<p>${rich(b.warn)}</p></aside>`;
       if (b.link) return httpsUrl(b.link) ? `<p><a href="${esc(httpsUrl(b.link))}" target="_blank" rel="noopener">${esc(b.label || b.link)} ↗</a></p>` : '';
       if (b.quote) return `<blockquote>${esc(b.quote)}</blockquote>`;
       if (safeUrl(b.img)) return `<figure><img src="${esc(safeUrl(b.img))}" alt="${esc(b.caption || '')}" loading="lazy">${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ''}</figure>`;
