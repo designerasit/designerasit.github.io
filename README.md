@@ -112,3 +112,7 @@ Make a free account at crisp.chat, add this website, then copy the Website ID fr
 - Links and image paths in `js/content.js` must be a path inside this site (`images/...`) or start with `https://`. Anything else is ignored.
 - Never put passwords, API keys or tokens in this repo. It is public. The Crisp Website ID is meant to be public.
 - Checks run on GitHub for every change (`.github/workflows`): JavaScript syntax, the rules in `.github/scripts/check-site.mjs`, a secret scan and CodeQL. Run the rules locally with `node .github/scripts/check-site.mjs`.
+
+## Sitemap
+
+`sitemap.xml` is generated from `js/content.js` and `js/posts.js`. After adding or removing a project or blog post, run `node .github/scripts/build-sitemap.mjs` from this folder and upload the new `sitemap.xml`.
