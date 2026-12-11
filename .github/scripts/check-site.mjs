@@ -8,7 +8,8 @@ const fail = (file, msg) => problems.push(`${file}: ${msg}`);
 // Hosts the pages are allowed to load code, styles or frames from.
 const ALLOWED_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
-const pages = readdirSync('.').filter((f) => f.endsWith('.html'));
+// Google's Search Console verification file (google<id>.html) is a one-line token, not a page.
+const pages = readdirSync('.').filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f));
 for (const file of pages) {
   const html = readFileSync(file, 'utf8');
 
