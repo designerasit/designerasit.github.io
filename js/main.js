@@ -51,51 +51,19 @@
     loader.innerHTML = `
       <div class="loader-door loader-door-l"></div><div class="loader-door loader-door-r"></div>
       <div class="loader-stage">
-        <div class="loader-top"><span>Designer Asit</span><span>Flyer &amp; motion design</span></div>
-        <div class="loader-mid">
-          <svg class="loader-mark" viewBox="-20 -20 1220 1160"><path class="loader-mark-fill" d="${MARK}"/><path class="loader-mark-line" pathLength="1" d="${MARK}"/></svg>
-          <div class="loader-word"><span></span></div>
-        </div>
-        <div class="loader-foot">
-          <div class="loader-bar"><i></i></div>
-          <div class="loader-meta"><span class="loader-count">000</span><span class="loader-hint">Click to skip</span></div>
-        </div>
+        <svg class="loader-mark" viewBox="-20 -20 1220 1160"><path class="loader-mark-fill" d="${MARK}"/><path class="loader-mark-line" pathLength="1" d="${MARK}"/></svg>
       </div>`;
     document.body.appendChild(loader);
-    const count = $('.loader-count', loader);
-    const bar = $('.loader-bar i', loader);
-    const wordBox = $('.loader-word', loader);
-    const words = ['Flyers', 'Motion', 'Logos'];
-    const DURATION = 2100;
-    let finished = false, raf = 0, shown = -1;
-    const start = performance.now();
-    const showWord = (n) => {
-      if (n === shown) return;
-      shown = n;
-      const next = document.createElement('span');
-      next.textContent = words[n];
-      wordBox.replaceChildren(next);
-    };
+    let finished = false;
     const finish = () => {
       if (finished) return;
       finished = true;
-      cancelAnimationFrame(raf);
       loader.classList.add('is-done');
       setTimeout(ready, 350);
       setTimeout(() => loader.remove(), 1300);
       try { sessionStorage.setItem('da-intro', '1'); } catch (e) { /* storage blocked: fine */ }
     };
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / DURATION);
-      const eased = 1 - Math.pow(1 - t, 2.2);
-      count.textContent = String(Math.round(eased * 100)).padStart(3, '0');
-      bar.style.transform = `scaleX(${eased})`;
-      showWord(Math.min(words.length - 1, Math.floor(t * words.length)));
-      if (t < 1) raf = requestAnimationFrame(tick); else setTimeout(finish, 260);
-    };
-    showWord(0);
-    raf = requestAnimationFrame(tick);
-    setTimeout(finish, DURATION + 1500);   // safety net if the tab was in the background
+    setTimeout(finish, 2100);   // the logo draws (1.3s), fills, holds a moment, then the screen opens
     loader.addEventListener('click', finish);
   } else {
     requestAnimationFrame(ready);
