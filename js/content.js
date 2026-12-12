@@ -209,7 +209,12 @@ window.SITE = {
   */
   freePack: {
     title: "Free flyer starter pack",
-    text: "Light leaks, glow overlays and a flyer template. Free when you join my email list.",
+    text: "108 shape elements in PNG for your flyers and posters. Enter your email and the download starts.",
+    /* file: the zip people get. Put it in the downloads folder.
+       formAction: optional https address of your email-list form (Mailchimp, Brevo, Formspree...).
+       Leave "" and the email is NOT saved anywhere; the visitor just goes to the download page. */
+    file: "downloads/designerasit-shape-elements.zip",
+    fileInfo: "ZIP, 23 MB, 108 PNG files",
     formAction: ""
   },
 

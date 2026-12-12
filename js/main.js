@@ -393,14 +393,36 @@
       <article class="approach-card reveal"><span>${pad2(i + 1)}</span><h3>${esc(s.step)}</h3><p>${esc(s.text)}</p></article>`).join('');
   }
 
+  /* ---------- free pack: email form -> download page ---------- */
+  // The zip is a normal public file, so this is a sign-up step, not a lock.
+  const packFile = (() => { const f = String(get('freePack.file') || ''); return /^downloads\/[\w.-]+\.zip$/.test(f) ? f : ''; })();
+  const FP_FLAG = 'da.freepack';
   const fp = $('#freepack-form');
   if (fp) {
     const action = httpsUrl(get('freePack.formAction'));
     if (action) fp.action = action;
-    else fp.addEventListener('submit', (e) => {
-      e.preventDefault();
-      window.open(waLink(`Hi Asit, please send me the free flyer pack. My email: ${$('#fp-email').value.trim()}`), '_blank', 'noopener');
+    fp.addEventListener('submit', (e) => {
+      const mail = $('#fp-email').value.trim();
+      if (!action) e.preventDefault();   // with an email-list form set, the sign-up opens in a new tab
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { e.preventDefault(); $('#fp-email').focus(); return; }
+      if (!packFile) { if (!action) window.open(waLink(`Hi Asit, please send me the free flyer pack. My email: ${mail}`), '_blank', 'noopener'); return; }
+      try { sessionStorage.setItem(FP_FLAG, '1'); } catch (err) {}
+      setTimeout(() => { location.href = 'download.html'; }, action ? 400 : 0);
     });
+  }
+
+  const dl = $('#dl-pack');
+  if (dl) {
+    let asked = false;
+    try { asked = sessionStorage.getItem(FP_FLAG) === '1'; } catch (err) {}
+    const link = $('#dl-link');
+    if (asked && packFile) {
+      link.href = packFile;
+      link.setAttribute('download', '');
+      $('#dl-info').textContent = get('freePack.fileInfo') || '';
+      $('#dl-ready').hidden = false;
+      setTimeout(() => link.click(), 900);   // starts the download; the button stays as a fallback
+    } else $('#dl-ask').hidden = false;
   }
 
   /* ---------- reviews / Google rating ---------- */
