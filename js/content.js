@@ -122,11 +122,11 @@ window.SITE = {
     { title: "Executive 2000: Teal Edition", client: "Rank recognition", type: "corporate", category: "Recognition", year: "", image: "images/work/executive-2000-teal.webp", video: "", about: "Story-size recognition post in glowing teal. The portrait crosses a giant white 2000 inside a ring of light, with echo portraits behind and the name in bright cyan with a neon script signature.", gallery: [] },
     { title: "Forex Renginys Palanga", client: "Forex event, Palanga", type: "corporate", category: "Webinars & training", year: "", image: "images/work/forex-renginys-palanga.webp", video: "", about: "Story-size programme flyer for a one-day Forex trading event in Palanga, Lithuania. The full schedule of talks, speakers and times sits on a glass panel over a gold-lit event hall, so it reads clearly on a phone.", gallery: [] },
     { title: "Jak zacząć?", client: "W1N", type: "corporate", category: "Announcements", year: "", image: "images/work/jak-zaczac-w1n.webp", video: "", about: "Instagram story for a W1N partner explaining how to get started in five simple steps. A cut-out portrait, an Instagram profile mockup and gold serif headline keep it personal and premium.", gallery: [] },
-    { title: "Weekend Motion",      client: "Event name", type: "motion", year: "", image: "", video: "", about: "", gallery: [] },
-    { title: "Brand Logo",          client: "Brand name", type: "logo",   year: "", image: "", video: "", about: "", gallery: [] },
-    { title: "Guest Artist Motion", client: "Event name", type: "motion", year: "", image: "", video: "", about: "", gallery: [] },
-    { title: "Lounge Logo",         client: "Brand name", type: "logo",   year: "", image: "", video: "", about: "", gallery: [] },
-    { title: "New Year Motion",     client: "Club name",  type: "motion", year: "", image: "", video: "", about: "", gallery: [] },
+    /* Motion flyers and logos: none added yet, so those filter buttons stay hidden.
+       To add one, copy a line below out of this comment and fill it in. The button comes back by itself.
+       { title: "Weekend Motion", client: "Event name", type: "motion", year: "", image: "images/work/your-file.webp", video: "", about: "", gallery: [] },
+       { title: "Brand Logo",     client: "Brand name", type: "logo",   year: "", image: "images/work/your-file.webp", video: "", about: "", gallery: [] },
+    */
   ],
 
   /* Text used on a project page when that project has no "about" written. */
@@ -185,15 +185,17 @@ window.SITE = {
      link: your Gumroad / Lemon Squeezy / Etsy product page. Leave "" to show "Coming soon".
      desc: one short line shown on the Shop page.
      The home page shows the first 4; the Shop page shows them all.
+     free: true makes the card jump to the free pack email box instead of a store link.
   */
   shop: [
+    { name: "Shape Elements Pack", price: "Free", tag: "PNG", image: "images/shop/shape-elements-pack.webp", free: true, desc: "108 shape elements in PNG. Stars, bursts, grids and globes for flyers and posters." },
     { name: "Asit's Motion Studio", price: "$10 / month", tag: "After Effects", image: "images/plugin/motion-studio-presets.png", link: "", desc: "My After Effects plugin: effects, transitions, text animations and presets in one panel. Coming soon." },
-    { name: "Club Flyer Template Pack", price: "", tag: "PSD", image: "", link: "", desc: "Editable club night flyers in feed and story sizes." },
-    { name: "3D Text Effects Pack",     price: "", tag: "PSD", image: "", link: "", desc: "Gold, chrome and neon text styles. Type your words, done." },
-    { name: "Motion Flyer Templates",   price: "", tag: "After Effects", image: "", link: "", desc: "Swap the photo and text, export a Reel-ready flyer." },
-    { name: "Glow & Light Overlays",    price: "", tag: "PNG", image: "", link: "", desc: "Light leaks, flares and glow to add atmosphere to any design." },
-    { name: "Social Media Kit",         price: "", tag: "Canva", image: "", link: "", desc: "Weekly line-up, table booking and story templates in one style." },
-    { name: "New Year's Eve Bundle",    price: "", tag: "PSD", image: "", link: "", desc: "Flyers, stories and countdown posts for the biggest night of the year." }
+    { name: "Club Flyer Template Pack", price: "", tag: "PSD", image: "images/shop/club-flyer-template-pack.webp", link: "", desc: "Editable club night flyers in feed and story sizes." },
+    { name: "3D Text Effects Pack",     price: "", tag: "PSD", image: "images/shop/3d-text-effects-pack.webp", link: "", desc: "Gold, chrome and neon text styles. Type your words, done." },
+    { name: "Motion Flyer Templates",   price: "", tag: "After Effects", image: "images/shop/motion-flyer-templates.webp", link: "", desc: "Swap the photo and text, export a Reel-ready flyer." },
+    { name: "Glow & Light Overlays",    price: "", tag: "PNG", image: "images/shop/glow-light-overlays.webp", link: "", desc: "Light leaks, flares and glow to add atmosphere to any design." },
+    { name: "Social Media Kit",         price: "", tag: "Canva", image: "images/shop/social-media-kit.webp", link: "", desc: "Weekly line-up, table booking and story templates in one style." },
+    { name: "New Year's Eve Bundle",    price: "", tag: "PSD", image: "images/shop/new-years-eve-bundle.webp", link: "", desc: "Flyers, stories and countdown posts for the biggest night of the year." }
   ],
 
   /* Shop page: how buying works */

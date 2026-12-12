@@ -279,6 +279,8 @@
     };
 
     const chips = $$('.chip[data-filter]');
+    // A type with no designs yet (for example Motion or Logos) gets no filter button.
+    chips.forEach((chip) => { const f = chip.dataset.filter; chip.hidden = f !== 'all' && !work.some((w) => w.type === f); });
     chips.forEach((chip) => {
       const f = chip.dataset.filter;
       chip.addEventListener('click', () => {
@@ -354,6 +356,8 @@
   }
 
   /* ---------- shop ---------- */
+  // The free pack zip. A normal public file, so the email box is a sign-up step, not a lock.
+  const packFile = (() => { const f = String(get('freePack.file') || ''); return /^downloads\/[\w.-]+\.zip$/.test(f) ? f : ''; })();
   const shop = $('#shop-list');
   if (shop) {
     const limit = +(shop.dataset.limit || 0);
@@ -362,11 +366,13 @@
     shop.innerHTML = items.map((item) => {
       const p = { ...item, link: httpsUrl(item.link), image: safeUrl(item.image) };
       const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)} preview" loading="lazy">` : placeholder('Add product preview');
-      const price = p.link ? `<span class="product-price">${p.price ? esc(p.price) : 'Buy'}</span>` : '<span class="product-price is-soon">Coming soon</span>';
+      const free = !!p.free && !!packFile;   // the free pack: card jumps to the email box
+      const price = free ? '<span class="product-price">Free</span>' : p.link ? `<span class="product-price">${p.price ? esc(p.price) : 'Buy'}</span>` : '<span class="product-price is-soon">Coming soon</span>';
       const desc = full && p.desc ? `<p class="product-desc">${esc(p.desc)}</p>` : '';
-      const cta = full ? `<span class="product-cta">${p.link ? 'Get it ↗' : 'Notify me ↗'}</span>` : '';
+      const cta = full ? `<span class="product-cta">${free ? 'Get it free ↓' : p.link ? 'Get it ↗' : 'Notify me ↗'}</span>` : '';
       const inner = `<div class="product-img">${img}<span class="tag">${esc(p.tag)}</span></div><div class="product-row"><h3>${esc(p.name)}</h3>${price}</div>${desc}${cta}`;
       const href = p.link ? esc(p.link) : (full ? waLink(`Hi Asit, please tell me when the "${p.name}" is available.`) : '');
+      if (free) return `<a class="product reveal" data-tag="${esc(p.tag)}" href="${full ? '' : 'shop.html'}#free-pack">${inner}</a>`;
       return href
         ? `<a class="product reveal" data-tag="${esc(p.tag)}" href="${href}" target="_blank" rel="noopener">${inner}</a>`
         : `<div class="product reveal" data-tag="${esc(p.tag)}">${inner}</div>`;
@@ -375,6 +381,7 @@
     const shopFilters = $('#shop-filters');
     if (shopFilters) {
       const tags = [...new Set(items.map((p) => p.tag).filter(Boolean))];
+      shopFilters.hidden = tags.length < 2;   // nothing to filter with a single kind of product
       shopFilters.innerHTML = ['All', ...tags].map((t, i) => `<button class="chip${i === 0 ? ' is-active' : ''}" data-tag="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('');
       $$('.chip', shopFilters).forEach((chip) => chip.addEventListener('click', () => {
         $$('.chip', shopFilters).forEach((c) => { c.classList.toggle('is-active', c === chip); c.setAttribute('aria-pressed', c === chip); });
@@ -395,7 +402,6 @@
 
   /* ---------- free pack: email form -> download page ---------- */
   // The zip is a normal public file, so this is a sign-up step, not a lock.
-  const packFile = (() => { const f = String(get('freePack.file') || ''); return /^downloads\/[\w.-]+\.zip$/.test(f) ? f : ''; })();
   const FP_FLAG = 'da.freepack';
   const fp = $('#freepack-form');
   if (fp) {
