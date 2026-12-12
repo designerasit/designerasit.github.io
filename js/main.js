@@ -44,24 +44,58 @@
   try { seen = sessionStorage.getItem('da-intro') === '1'; } catch (e) { seen = true; }
   const ready = () => document.body.classList.add('is-ready');
   if (page === 'home' && !reduce && !seen) {
+    const MARK = 'M18 1103 L629 18 L842 446 L529 641 L714 450 L499 450 L268 846 L879 540 L1160 1103 L780 1103 L978 1011 L819 707 Z';
     const loader = document.createElement('div');
     loader.className = 'loader';
     loader.setAttribute('aria-hidden', 'true');
-    loader.innerHTML = '<div class="loader-top"><svg class="loader-logo" viewBox="0 0 1180 1120"><path d="M18 1103 L629 18 L842 446 L529 641 L714 450 L499 450 L268 846 L879 540 L1160 1103 L780 1103 L978 1011 L819 707 Z"/></svg><span>Doors open in</span></div><div class="loader-count">3</div><div class="loader-hint">Click to skip</div>';
+    loader.innerHTML = `
+      <div class="loader-door loader-door-l"></div><div class="loader-door loader-door-r"></div>
+      <div class="loader-stage">
+        <div class="loader-top"><span>Designer Asit</span><span>Flyer &amp; motion design</span></div>
+        <div class="loader-mid">
+          <svg class="loader-mark" viewBox="-20 -20 1220 1160"><path class="loader-mark-fill" d="${MARK}"/><path class="loader-mark-line" pathLength="1" d="${MARK}"/></svg>
+          <div class="loader-word"><span></span></div>
+        </div>
+        <div class="loader-foot">
+          <div class="loader-bar"><i></i></div>
+          <div class="loader-meta"><span class="loader-count">000</span><span class="loader-hint">Click to skip</span></div>
+        </div>
+      </div>`;
     document.body.appendChild(loader);
     const count = $('.loader-count', loader);
-    const steps = ['2', '1', 'Go'];
-    let i = 0, finished = false;
+    const bar = $('.loader-bar i', loader);
+    const wordBox = $('.loader-word', loader);
+    const words = ['Flyers', 'Motion', 'Logos'];
+    const DURATION = 2100;
+    let finished = false, raf = 0, shown = -1;
+    const start = performance.now();
+    const showWord = (n) => {
+      if (n === shown) return;
+      shown = n;
+      const next = document.createElement('span');
+      next.textContent = words[n];
+      wordBox.replaceChildren(next);
+    };
     const finish = () => {
       if (finished) return;
       finished = true;
-      clearInterval(timer);
+      cancelAnimationFrame(raf);
       loader.classList.add('is-done');
-      setTimeout(ready, 250);
-      setTimeout(() => loader.remove(), 900);
+      setTimeout(ready, 350);
+      setTimeout(() => loader.remove(), 1300);
       try { sessionStorage.setItem('da-intro', '1'); } catch (e) { /* storage blocked: fine */ }
     };
-    const timer = setInterval(() => { if (i < steps.length) count.textContent = steps[i++]; else finish(); }, 420);
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / DURATION);
+      const eased = 1 - Math.pow(1 - t, 2.2);
+      count.textContent = String(Math.round(eased * 100)).padStart(3, '0');
+      bar.style.transform = `scaleX(${eased})`;
+      showWord(Math.min(words.length - 1, Math.floor(t * words.length)));
+      if (t < 1) raf = requestAnimationFrame(tick); else setTimeout(finish, 260);
+    };
+    showWord(0);
+    raf = requestAnimationFrame(tick);
+    setTimeout(finish, DURATION + 1500);   // safety net if the tab was in the background
     loader.addEventListener('click', finish);
   } else {
     requestAnimationFrame(ready);
